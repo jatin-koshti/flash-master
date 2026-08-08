@@ -8,6 +8,9 @@ RUN apt-get update && apt-get install -y curl git unzip xz-utils zip libglu1-mes
 RUN git clone https://github.com/flutter/flutter.git /usr/local/flutter
 ENV PATH="/usr/local/flutter/bin:/usr/local/flutter/bin/cache/dart-sdk/bin:${PATH}"
 
+# Fix for tar extraction ownership issues in restricted Docker environments (like Render)
+ENV TAR_OPTIONS="--no-same-owner"
+
 # Switch to the stable channel and upgrade
 RUN flutter channel stable
 RUN flutter upgrade
