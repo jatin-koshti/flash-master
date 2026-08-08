@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: flashmaster-web
+    env: docker
+    plan: free
+    repo: https://github.com/jatin-koshti/flash-master
+    branch: main
